@@ -7,12 +7,21 @@ export interface Country {
     name: string;
     continent: string;
 }
+export interface CountryFormData{
+    name:string,
+    continent:string
+}
 
 export interface Author{
     id:number;
     name:string;
     surname:string;
     country:Country;
+}
+export interface AuthorFormData{
+    name:string,
+    surname:string,
+    countryId:number
 }
 
 export interface BookCopy{

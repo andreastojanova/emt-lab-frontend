@@ -1,4 +1,4 @@
-import type {Author, Book, BookFormData, Country} from '../models/LibraryModels';
+import type {Author, Book, BookFormData, Country,AuthorFormData,CountryFormData} from '../models/LibraryModels';
 import axiosInstance from "../axios/axios.ts";
 
 const LibraryService = {
@@ -33,9 +33,37 @@ const LibraryService = {
     editBook: async (id: number, book: BookFormData) => {
         return await axiosInstance.put(`/books/edit/${id}`, book);
     },
-    markAsTaken: async (id: number) => {
-        return await axiosInstance.post(`/books/mark-as-taken/${id}`);
+
+    addAuthor: async (author: AuthorFormData)=>{
+        return await axiosInstance.post('/authors/add',author);
+    },
+    editAuthor: async (id:number, author: AuthorFormData)=>{
+        return await axiosInstance.put(`/authors/edit/${id}`, author);
+
+    },
+    deleteAuthor: async (id:number,)=>{
+        return await axiosInstance.delete(`/authors/delete/${id}`);
+
+    },
+
+
+    addCountry: async (country: CountryFormData)=>{
+        return axiosInstance.post(`/countries/add?name=${country.name}&continent=${country.continent}`);
+    },
+    editCountry: async (id:number, country: CountryFormData)=>{
+        return axiosInstance.put(`/countries/edit/${id}?name=${country.name}&continent=${country.continent}`);
+    },
+    deleteCountry: async (id:number,)=>{
+        return await axiosInstance.delete(`/countries/delete/${id}`);
+
     }
+
+
+
+
+
+
+
 
 };
 
