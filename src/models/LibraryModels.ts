@@ -1,6 +1,7 @@
 export type Category = 'NOVEL' | 'THRILLER' | 'HISTORY' | 'FANTASY' | 'BIOGRAPHY' | 'CLASSICS' | 'DRAMA';
+export const CATEGORIES: Category[] = ['NOVEL', 'THRILLER', 'HISTORY', 'FANTASY', 'BIOGRAPHY', 'CLASSICS', 'DRAMA'];
 export type State='GOOD'|'BAD';
-
+export const STATES: State[] = ['GOOD', 'BAD'];
 export interface Country {
     id: number;
     name: string;
@@ -11,7 +12,7 @@ export interface Author{
     id:number;
     name:string;
     surname:string;
-    country:string;
+    country:Country;
 }
 
 export interface BookCopy{
@@ -32,4 +33,13 @@ export interface BookDto {
     category: Category;
     authorId: number;
     datePublished: string;
+}
+
+export interface BookFormData{
+    name: string;
+    category: Category;
+    authorId: number;
+    state?: State;
+
+
 }
